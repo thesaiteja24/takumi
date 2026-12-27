@@ -1,26 +1,164 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --color-bg-canvas: var(--bg-canvas);
+  --color-bg-base: var(--bg-base);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-floating: var(--bg-floating);
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-text-accent: var(--text-accent);
+  --color-text-link: var(--text-link);
+
+  --color-blue-50: #F0F5FF;
+  --color-blue-100: #DCE7FF;
+  --color-blue-200: #B9CEFF;
+  --color-blue-300: #8EADFF;
+  --color-blue-400: #6B92FF;
+  --color-blue-500: #4F7DFF;
+  --color-blue-600: #3B68E8;
+  --color-blue-700: #2F54C7;
+  --color-blue-800: #2947A3;
+  --color-blue-900: #263F80;
+  --color-blue-950: #172550;
+
+  --color-white-pure: #FFFFFF;
+  --color-white-50: #FAFAFB;
+  --color-white-100: #F4F5F7;
+  --color-white-200: #E7E9ED;
+  --color-white-300: #D2D5DB;
+  --color-white-400: #AEB3BD;
+  --color-white-500: #858C98;
+  --color-white-600: #636A76;
+  --color-white-700: #454B55;
+
+  --color-black-pure: #000000;
+  --color-black-950: #050506;
+  --color-black-900: #090A0C;
+  --color-black-850: #0D0F12;
+  --color-black-800: #121419;
+  --color-black-750: #171A20;
+  --color-black-700: #1D2129;
+  --color-black-600: #282D37;
+
+  --color-accent-primary: #4F7DFF;
+  --color-accent-primary-hover: #6B92FF;
+  --color-accent-primary-active: #3B68E8;
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #050506;
+  --foreground: #FAFAFB;
+  --bg-canvas: #050506;
+  --bg-base: #090A0C;
+  --bg-subtle: #0D0F12;
+  --bg-elevated: #121419;
+  --bg-floating: #171A20;
+
+  --text-primary: #FAFAFB;
+  --text-secondary: #AEB3BD;
+  --text-tertiary: #858C98;
+  --text-accent: #8EADFF;
+  --text-link: #6B92FF;
+
+  --frame-gutter: 1rem;
+  --navbar-max-width: none;
+}
+
+.light {
+  --background: #FFFFFF;
+  --foreground: #090A0C;
+  --bg-canvas: #FFFFFF;
+  --bg-base: #F4F5F7;
+  --bg-subtle: #E7E9ED;
+  --bg-elevated: #D2D5DB;
+  --bg-floating: #FAFAFB;
+
+  --text-primary: #090A0C;
+  --text-secondary: #454B55;
+  --text-tertiary: #636A76;
+  --text-accent: #3B68E8;
+  --text-link: #2F54C7;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --frame-gutter: 1.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --frame-gutter: 2rem;
+    --navbar-max-width: 576px;
+    /* md (768px) - 25% = 576px */
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --navbar-max-width: 768px;
+    /* lg (1024px) - 25% = 768px */
+  }
+}
+
+.floating-navbar {
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Mouse-following Spotlight Glow Cards */
+.glow-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.glow-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    250px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+    var(--glow-color, rgba(255, 255, 255, 0.05)),
+    transparent 80%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glow-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    220px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+    var(--glow-border-color, rgba(255, 255, 255, 0.15)),
+    transparent 80%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 1;
+  padding: 1px;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box exclude, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box exclude, linear-gradient(#fff 0 0);
+  border-radius: inherit;
+}
+
+.glow-card:hover::before,
+.glow-card:hover::after {
+  opacity: 1;
 }
